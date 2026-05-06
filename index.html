@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A terminal-style portfolio website that feels like a real shell but presents projects, skills, and contact details."
+    />
+    <meta name="theme-color" content="#07151a" />
+    <title>boot.me // terminal portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body data-theme="verdant">
+    <div class="scene" aria-hidden="true">
+      <div class="scene-orb orb-a"></div>
+      <div class="scene-orb orb-b"></div>
+      <div class="scene-grid"></div>
+      <div class="scene-noise"></div>
+    </div>
+
+    <main class="shell">
+      <aside class="sidebar panel">
+        <div class="brand">
+          <span class="brand-mark">boot.me</span>
+          <span class="brand-subtitle">interactive terminal portfolio</span>
+        </div>
+
+        <section class="sidebar-card">
+          <p class="eyebrow">current session</p>
+          <h1>Build a portfolio people remember.</h1>
+          <p>
+            A fake terminal that behaves like a real one, tuned for GitHub screenshots,
+            quick discovery, and clean storytelling.
+          </p>
+        </section>
+
+        <section class="sidebar-card compact-card">
+          <p class="eyebrow">status</p>
+          <dl class="status-list">
+            <div>
+              <dt>online</dt>
+              <dd id="status-online">yes</dd>
+            </div>
+            <div>
+              <dt>theme</dt>
+              <dd id="status-theme">verdant</dd>
+            </div>
+            <div>
+              <dt>shell</dt>
+              <dd>v1.0.0</dd>
+            </div>
+            <div>
+              <dt>prompt</dt>
+              <dd>guest@boot.me</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="sidebar-card compact-card">
+          <p class="eyebrow">quick commands</p>
+          <div class="chip-grid" id="quick-command-list" aria-label="Quick command shortcuts"></div>
+        </section>
+
+        <section class="sidebar-card compact-card footer-note">
+          <p>
+            Tip: use <strong>tab</strong> to autocomplete, arrow keys for history, and
+            <strong>?cmd=projects</strong> to jump straight into a view.
+          </p>
+        </section>
+      </aside>
+
+      <section class="terminal panel">
+        <header class="terminal-bar">
+          <div class="window-controls" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="terminal-meta">
+            <span id="terminal-title">guest@boot.me:~</span>
+            <span class="terminal-dot"></span>
+            <span id="terminal-clock"></span>
+          </div>
+          <div class="terminal-actions">
+            <button class="ghost-button" id="share-button" type="button">share link</button>
+            <button class="ghost-button" id="theme-button" type="button">theme</button>
+          </div>
+        </header>
+
+        <div class="terminal-body">
+          <div id="output" class="output" aria-live="polite" aria-atomic="false"></div>
+
+          <form id="terminal-form" class="input-row" autocomplete="off">
+            <span id="prompt" class="prompt" aria-hidden="true"></span>
+            <input
+              id="command-input"
+              class="command-input"
+              name="command"
+              type="text"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="Terminal command input"
+              placeholder="type help and press enter"
+            />
+            <button class="submit-button" type="submit">run</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
